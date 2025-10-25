@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Никоҳ Тўйи - Фаррухбек ва Шоирахон, Ферузбек ва Гулираънохон</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #d4af37;
+            --secondary-gold: #ffd700;
+            --accent-rose: #f8b5b5;
+            --deep-navy: #1a1a2e;
+            --soft-cream: #faf8f3;
+            --warm-white: #fffef7;
+            --elegant-gray: #6c757d;
+            --romantic-pink: #ff9a9e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Elements */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bg-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: floatAround 20s linear infinite;
+        }
+
+        .bg-element:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            font-size: 40px;
+            color: var(--primary-gold);
+            animation-delay: 0s;
+        }
+
+        .bg-element:nth-child(2) {
+            top: 20%;
+            right: 15%;
+            font-size: 35px;
+            color: var(--romantic-pink);
+            animation-delay: 5s;
+        }
+
+        .bg-element:nth-child(3) {
+            bottom: 30%;
+            left: 20%;
+            font-size: 30px;
+            color: var(--accent-rose);
+            animation-delay: 10s;
+        }
+
+        .bg-element:nth-child(4) {
+            bottom: 20%;
+            right: 10%;
+            font-size: 38px;
+            color: var(--secondary-gold);
+            animation-delay: 15s;
+        }
+
+        .bg-element:nth-child(5) {
+            top: 50%;
+            left: 5%;
+            font-size: 32px;
+            color: var(--romantic-pink);
+            animation-delay: 7s;
+        }
+
+        .bg-element:nth-child(6) {
+            top: 60%;
+            right: 5%;
+            font-size: 36px;
+            color: var(--primary-gold);
+            animation-delay: 12s;
+        }
+
+        /* Main Container */
+        .invitation-container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            width: 100%;
+            perspective: 1000px;
+        }
+
+        .invitation-card {
+            background: linear-gradient(145deg, var(--warm-white) 0%, var(--soft-cream) 100%);
+            border-radius: 30px;
+            padding: 80px 70px;
+            position: relative;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            animation: cardEntrance 2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        .invitation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, 
+                var(--primary-gold) 0%, 
+                var(--secondary-gold) 25%, 
+                var(--romantic-pink) 50%, 
+                var(--accent-rose) 75%, 
+                var(--primary-gold) 100%);
+            animation: shimmerFlow 4s ease-in-out infinite;
+        }
+
+        .invitation-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, 
+                rgba(212, 175, 55, 0.05) 0%, 
+                transparent 50%);
+            animation: rotateSlow 30s linear infinite;
+            z-index: -1;
+        }
+
+        /* Decorative Corner Elements */
+        .corner-decoration {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--primary-gold);
+            opacity: 0.3;
+        }
+
+        .corner-top-left {
+            top: 20px;
+            left: 20px;
+            border-right: none;
+            border-bottom: none;
+            animation: cornerGlow 3s ease-in-out infinite;
+        }
+
+        .corner-top-right {
+            top: 20px;
+            right: 20px;
+            border-left: none;
+            border-bottom: none;
+            animation: cornerGlow 3s ease-in-out infinite 1.5s;
+        }
+
+        .corner-bottom-left {
+            bottom: 20px;
+            left: 20px;
+            border-right: none;
+            border-top: none;
+            animation: cornerGlow 3s ease-in-out infinite 3s;
+        }
+
+        .corner-bottom-right {
+            bottom: 20px;
+            right: 20px;
+            border-left: none;
+            border-top: none;
+            animation: cornerGlow 3s ease-in-out infinite 4.5s;
+        }
+
+        /* Typography */
+        .greeting {
+            text-align: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            font-weight: 400;
+            color: var(--deep-navy);
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: textReveal 1.5s ease-out;
+            position: relative;
+        }
+
+        .greeting::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+            animation: lineExpand 2s ease-out 0.5s both;
+        }
+
+        .dear {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--elegant-gray);
+            margin-bottom: 40px;
+            font-weight: 500;
+            animation: fadeInUp 1.8s ease-out;
+            letter-spacing: 1px;
+        }
+
+        .invitation-text {
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--deep-navy);
+            line-height: 1.8;
+            margin: 25px 0;
+            animation: fadeInUp 2s ease-out;
+            font-weight: 400;
+        }
+
+        .couples {
+            margin: 50px 0;
+            animation: fadeInUp 2.2s ease-out;
+        }
+
+        .couple-names {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--deep-navy);
+            margin: 25px 0;
+            font-weight: 600;
+            padding: 25px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.8) 0%, 
+                rgba(248, 181, 181, 0.1) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+        }
+
+        .couple-names::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(212, 175, 55, 0.1), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+
+        .couple-names:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(212, 175, 55, 0.3);
+        }
+
+        .couple-names:hover::before {
+            left: 100%;
+        }
+
+        .event-details {
+            margin: 50px 0;
+            animation: fadeInUp 2.4s ease-out;
+        }
+
+        .date-time {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: white;
+            margin: 30px 0;
+            font-weight: 600;
+            padding: 35px;
+            background: linear-gradient(135deg, 
+                var(--deep-navy) 0%, 
+                #2c3e50 50%, 
+                var(--deep-navy) 100%);
+            border-radius: 25px;
+            box-shadow: 
+                0 20px 40px rgba(26, 26, 46, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: datePulse 4s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .date-time::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.1), 
+                transparent);
+            animation: shimmerSweep 3s ease-in-out infinite;
+        }
+
+        .location {
+            text-align: center;
+            font-size: 1.2rem;
+            color: white;
+            margin: 35px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, 
+                var(--romantic-pink) 0%, 
+                var(--accent-rose) 100%);
+            border-radius: 20px;
+            animation: fadeInUp 2.6s ease-out;
+            box-shadow: 0 15px 30px rgba(255, 154, 158, 0.3);
+            position: relative;
+        }
+
+        .location::before {
+            content: '📍';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .location-button {
+            background: linear-gradient(135deg, 
+                var(--primary-gold) 0%, 
+                var(--secondary-gold) 100%);
+            color: var(--deep-navy);
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+            font-family: 'Cormorant Garamond', serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .location-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+
+        .location-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.4);
+        }
+
+        .location-button:hover::before {
+            left: 100%;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 60px;
+            font-style: italic;
+            color: var(--elegant-gray);
+            font-size: 1.2rem;
+            animation: fadeInUp 2.8s ease-out;
+            font-weight: 500;
+        }
+
+        .rsvp-button {
+            background: linear-gradient(135deg, 
+                var(--romantic-pink) 0%, 
+                var(--accent-rose) 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 50px auto;
+            display: block;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 12px 25px rgba(255, 154, 158, 0.3);
+            animation: fadeInUp 3s ease-out;
+            font-family: 'Cormorant Garamond', serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rsvp-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+
+        .rsvp-button:hover {
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 20px 40px rgba(255, 154, 158, 0.4);
+        }
+
+        .rsvp-button:hover::before {
+            left: 100%;
+        }
+
+        /* Animations */
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(100px) rotateX(15deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg);
+            }
+        }
+
+        @keyframes textReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmerFlow {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        @keyframes shimmerSweep {
+            0%, 100% { left: -100%; }
+            50% { left: 100%; }
+        }
+
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes floatAround {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.1;
+            }
+            25% {
+                transform: translateY(-20px) rotate(90deg);
+                opacity: 0.2;
+            }
+            50% {
+                transform: translateY(-40px) rotate(180deg);
+                opacity: 0.15;
+            }
+            75% {
+                transform: translateY(-20px) rotate(270deg);
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes cornerGlow {
+            0%, 100% { 
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.6;
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes lineExpand {
+            0% { width: 0; }
+            100% { width: 100px; }
+        }
+
+        @keyframes datePulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 20px 40px rgba(26, 26, 46, 0.3);
+            }
+            50% { 
+                transform: scale(1.02);
+                box-shadow: 0 25px 50px rgba(26, 26, 46, 0.4);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .invitation-card {
+                padding: 50px 30px;
+                margin: 10px;
+            }
+            
+            .greeting {
+                font-size: 3.5rem;
+            }
+            
+            .dear {
+                font-size: 1.6rem;
+            }
+            
+            .couple-names {
+                font-size: 1.5rem;
+                padding: 20px;
+            }
+            
+            .invitation-text {
+                font-size: 1.1rem;
+            }
+            
+            .date-time {
+                font-size: 1.4rem;
+                padding: 25px;
+            }
+            
+            .location {
+                font-size: 1.1rem;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .invitation-card {
+                padding: 40px 20px;
+            }
+            
+            .greeting {
+                font-size: 3rem;
+            }
+            
+            .couple-names {
+                font-size: 1.3rem;
+                padding: 15px;
+            }
+            
+            .date-time {
+                font-size: 1.2rem;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-elements">
+        <div class="bg-element">💖</div>
+        <div class="bg-element">🌸</div>
+        <div class="bg-element">💕</div>
+        <div class="bg-element">🌺</div>
+        <div class="bg-element">💗</div>
+        <div class="bg-element">🌼</div>
+    </div>
+
+    <div class="invitation-container">
+        <div class="invitation-card">
+            <!-- Corner Decorations -->
+            <div class="corner-decoration corner-top-left"></div>
+            <div class="corner-decoration corner-top-right"></div>
+            <div class="corner-decoration corner-bottom-left"></div>
+            <div class="corner-decoration corner-bottom-right"></div>
+            
+            <h1 class="greeting">Ассалому алайкум!</h1>
+            
+            <div class="dear">Ҳурматли Меҳмонимиз</div>
+            
+            <div class="invitation-text">
+                Сизни азиз фарзандларимиз
+            </div>
+            
+            <div class="couples">
+                <div class="couple-names">Фаррухбек ва Шоирахон,</div>
+                <div class="couple-names">Ферузбек ва Гулираънохонларнинг</div>
+            </div>
+            
+            <div class="event-details">
+                <div class="invitation-text">никоҳ тўйлари муносабати билан</div>
+                
+                <div class="date-time">
+                    2025 йил 11 ноябрь куни соат 17:00 да
+                </div>
+                
+                <div class="invitation-text">
+                    ёзиладиган дастурхонимизга<br>
+                    азиз меҳмонимиз бўлишингизни таклиф этамиз.
+                </div>
+            </div>
+            
+            <div class="location">
+                <strong>Манзил:</strong> "Арабхона" махалласи,<br>
+                "Денара" базимгохи
+            </div>
+            
+            <button class="location-button" onclick="window.open('https://yandex.com/maps/-/CLbxqKzd', '_blank')">
+                Тўйхона манзили
+            </button>
+            
+            <div class="signature">
+                Камоли эҳтиром билан,<br>
+                Бойкобелов Фуркат ака хонадони
+            </div>
+            
+            <button class="rsvp-button" onclick="alert('Biz sizni albatta kutamiz! 💕')">
+                Albatta boraman
+            </button>
+        </div>
+    </div>
+</body>
+</html>
